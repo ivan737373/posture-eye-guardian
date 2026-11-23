@@ -1,4 +1,4 @@
-"""ui/charts.py —— D 组员负责的图表与报告导出"""
+# 健康报告图表与图片导出
 
 import os
 import sys
@@ -21,10 +21,11 @@ from data import database
 
 class ChartDialog(QDialog):
     def __init__(self, parent=None):
+        # 创建健康报告窗口和导出按钮
         super().__init__(parent)
         self.setWindowTitle("健康坐姿统计报告")
         self.resize(800, 600)
-        self.setStyleSheet("background-color: #2c3e50; color: white;")
+        self.setStyleSheet("background-color: #f8fafc; color: #1d2939;")
 
         layout = QVBoxLayout(self)
 
@@ -39,14 +40,14 @@ class ChartDialog(QDialog):
 
         btn_layout = QHBoxLayout()
 
-        # 👇 修改点1：按钮文字改成了 PNG 图片
+
         self.btn_export = QPushButton("导出健康报告 (PNG图片)")
-        self.btn_export.setStyleSheet("background-color: #2ecc71; padding: 10px; font-weight: bold; border-radius: 5px;")
+        self.btn_export.setStyleSheet("background-color: #2454c6; color: white; padding: 10px; font-weight: bold; border-radius: 8px;")
         self.btn_export.setCursor(Qt.PointingHandCursor)
         self.btn_export.clicked.connect(self.export_report)
 
         self.btn_close = QPushButton("关闭")
-        self.btn_close.setStyleSheet("background-color: #e74c3c; padding: 10px; font-weight: bold; border-radius: 5px;")
+        self.btn_close.setStyleSheet("background-color: white; border: 1px solid #d7e0ec; padding: 10px; font-weight: bold; border-radius: 8px;")
         self.btn_close.setCursor(Qt.PointingHandCursor)
         self.btn_close.clicked.connect(self.accept)
 
@@ -57,6 +58,7 @@ class ChartDialog(QDialog):
         self.load_data_and_plot()
 
     def load_data_and_plot(self):
+        # 读取统计并刷新图表
         try:
             stats_list = database.weekly_stats()
             dates = []
@@ -70,6 +72,7 @@ class ChartDialog(QDialog):
             self.plot_chart([], [])
 
     def plot_chart(self, dates, counts):
+        # 按日期绘制异常次数
         self.figure.clear()
         ax = self.figure.add_subplot(111)
 
@@ -97,8 +100,8 @@ class ChartDialog(QDialog):
         self.figure.tight_layout()
         self.canvas.draw()
 
-    # 👇 修改点2：完整的导出逻辑，带弹窗提示保存路径
     def export_report(self):
+        # 将当前图表导出为 PNG
         try:
             # 获取当前 exe (或代码) 所在的绝对目录
             current_dir = os.path.dirname(os.path.abspath(sys.argv[0]))

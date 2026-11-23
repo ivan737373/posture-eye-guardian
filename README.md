@@ -56,4 +56,4 @@ python main.py
 
 - 独立运行：本项目已使用 PyInstaller 成功打包为 Windows 可执行文件（.exe）。无需配置 Python 环境，直接双击 `健康坐姿助手.exe` 即可运行。
 - 图表导出：在程序界面右侧点击紫色的“查看健康报告”按钮。在弹出的窗口点击“导出健康报告 (PNG图片)”，会在同级目录生成 `健康报告图表.png` 并弹窗提示保存路径。
-- 数据说明：首次运行会在同级目录自动生成 `health.db` 本地数据库和 `logging.txt` 日志文件。
+- 数据说明：健康报告和偏好设置保存在当前 Windows 用户的 `%LOCALAPPDATA%\PostureAssistant\health.db` 中。首次运行会自动创建数据库。旧版项目目录里的 `data/health.db` 保留原样，应用使用新的本机数据库。
